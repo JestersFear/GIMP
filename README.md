@@ -7,7 +7,6 @@ hardcoding other mods' script classes or requiring every provider to be installe
 
 ### Changelog
 
-- **2026-12-01 (Protocol v2)** — Defined integer major, minor, and patch fields for SemVer data contracts.
 - **2026-12-01 (No Version Change)** — Added SemVer information and backward compatibility instructions. Started the [Mod Data Repository](mod-data-repository/).
 - **2026-11-17 (Protocol v2)** — Defined the typed Blackboard endpoint and how consumers subscribe to value changes.
 - **2026-11-17 (Protocol v1)** — Initial release of the GIMP specification.
