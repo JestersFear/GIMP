@@ -3,7 +3,7 @@ name: Validate mod data
 on:
   pull_request:
     paths:
-      - 'mod-data/**'
+      - 'mod-data-repository/**'
       - 'tools/update_mod_data_index.py'
       - '.github/workflows/validate-mod-data.yml'
 
@@ -20,4 +20,4 @@ jobs:
       - name: Validate pages and preview the index
         run: |
           python3 tools/update_mod_data_index.py
-          git --no-pager diff -- mod-data/README.md
+          git --no-pager diff -- mod-data-repository/README.md

@@ -1,4 +1,4 @@
-# Mod data repository
+# Mod Data Repository
 
 Each provider has a page with its GIMP contract, build coverage, and changelog.
 Check the provider's page before subscribing to a field.
@@ -7,7 +7,7 @@ Check the provider's page before subscribing to a field.
 
 1. [Fork GIMP](https://github.com/gcatellani/GIMP/fork).
 2. For a new mod, copy the [mod page template](../docs/mod-data-template.md)
-   to `mod-data/my-mod.md`. Use a lowercase, hyphenated filename. For an
+   to `mod-data-repository/my-mod.md`. Use a lowercase, hyphenated filename. For an
    update, edit your existing page and add a changelog line.
 3. Use your mod name as the first heading and its published `modid` in each
    Provider identification table. Document the covered builds and each exposed

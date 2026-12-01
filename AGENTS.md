@@ -34,7 +34,7 @@ or `(No Version Change)` when the version stays the same.
 
 ## HMI mod data page updates
 
-Update `mod-data/hud-and-map-improvements.md` when publishing a new GIMP data contract.
+Update `mod-data-repository/hud-and-map-improvements.md` when publishing a new GIMP data contract.
 
 - Add one summary line to the introductory changelog, newest first. Keep the Source links in the introduction.
 - Put the newest version section first. Use the heading

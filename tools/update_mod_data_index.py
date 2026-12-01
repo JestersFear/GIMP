@@ -5,7 +5,7 @@ import re
 import sys
 
 
-DIRECTORY = Path(__file__).resolve().parents[1] / "mod-data"
+DIRECTORY = Path(__file__).resolve().parents[1] / "mod-data-repository"
 START = "<!-- BEGIN GENERATED INDEX -->"
 END = "<!-- END GENERATED INDEX -->"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
