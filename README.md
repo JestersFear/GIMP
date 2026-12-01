@@ -151,10 +151,10 @@ subscriptions working.
 
 Try the small provider and consumer to see pushed values and delayed queue processing in game:
 
-- [Provider ZIP](reference/0.0.1/GIMP-Push-Provider-0.0.1.zip)
-- [Consumer ZIP](reference/0.0.1/GIMP-Push-Consumer-0.0.1.zip)
-- [Complete source ZIP](reference/0.0.1/GIMP-Reference-Sources-0.0.1.zip)
-- [Installation and usage](reference/0.0.1/README.md), [browse the source](reference/0.0.1/#read-and-rebuild), [checksums](reference/0.0.1/SHA256SUMS.txt)
+- [Provider ZIP](reference-implementation/2/GIMP-Push-Provider-0.0.1.zip)
+- [Consumer ZIP](reference-implementation/2/GIMP-Push-Consumer-0.0.1.zip)
+- [Complete source ZIP](reference-implementation/2/GIMP-Reference-Sources-0.0.1.zip)
+- [Installation and usage](reference-implementation/2/README.md), [browse the source](reference-implementation/2/#read-and-rebuild), [checksums](reference-implementation/2/SHA256SUMS.txt)
 
 These examples use **protocolversion 2**, `modid`, `values` and `moddataversion`. Notification types come from the supported data contract; no separate `type` field is sent. The package0.0.1 downloads have been refreshed in place for v2. They are test references, not a production-ready library: allocation costs and save/world-transition cleanup still need validation.
 
