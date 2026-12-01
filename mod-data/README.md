@@ -17,7 +17,6 @@ Check the provider's page before subscribing to a field.
    the table below to the index generator.
 
 After a pull request is merged, GitHub Actions regenerates the index below.
-To regenerate it locally, run `python tools/update_mod_data_index.py`.
 
 <!-- BEGIN GENERATED INDEX -->
 | Mod | Provider ID |
