@@ -101,6 +101,29 @@ Callbacks run synchronously. The snapshot is borrowed for the callback: **copy i
 
 Unsubscribe with `Signal.OnComponentActivated.Unbind(this, n"OnRandomChanged")` when no longer interested or before discarding a valid endpoint. Missing or unsupported providers simply mean unavailable data; the consumer must still work without them.
 
+## Planned data compatibility rules
+
+These rules are planned for a future specification update. For changes to a
+GIMP data contract, providers should increase the mod's **major release version**
+only when they remove an exposed field, move it in the hierarchy, rename it,
+change its type, or change its bounds or allowed values. For example, putting
+a previously top-level value under another key changes its path and breaks
+existing subscriptions. Increment `moddataversion` for those contract changes.
+Adding fields alone should increment only `moddataversion`.
+
+Consumers should check the provider's **minor release version** as well as its
+major version and `moddataversion`. The current GIMP v2 envelope does not carry
+the mod release version, so use the provider's release metadata when available.
+On discovery, upgrade, and endpoint replacement, verify that each previously
+subscribed field still exists at the expected path with the expected type and
+signal. Treat a missing or incompatible field as unavailable and keep valid
+subscriptions working.
+
+## Mod data repository
+
+The [mod data repository](mod-data/) records each provider's full data
+structure, the versions and builds that expose it, and its GIMP changelog.
+
 ## Reference implementation
 
 Try the small provider and consumer to see pushed values and delayed queue processing in game:
