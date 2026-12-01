@@ -30,6 +30,10 @@ Describe what your mod publishes through GIMP.
 
 ### Offered values
 
+**Note:** Include removed fields at their old paths and strike them through.
+In the **Breaking Change** column, mark them **Yes** and explain whether they
+were removed, renamed, moved, or superseded. Give the new field or path when applicable.
+
 | Path under `values` | Native type | Meaning and allowed values | Breaking Change |
 |---|---|---|---|
 | `example.enabled` | Bool | Feature enabled, true or false | |
