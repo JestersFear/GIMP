@@ -29,6 +29,8 @@ Checkout location is the user-requested workspace GIMP/ path. Do not move it.
 
 For future changes, ask the user whether they want an entry added to the main
 README changelog. Add an entry only after the user explicitly approves it.
+Start each entry with the date (YYYY-MM-DD) followed by the version in parentheses
+or `(No Version Change)` when the version stays the same.
 
 ## HMI mod data page updates
 

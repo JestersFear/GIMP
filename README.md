@@ -3,13 +3,13 @@
 GIMP aims to let Gothic 1 Remake mods exchange structured information without
 hardcoding other mods' script classes or requiring every provider to be installed. The idea is to achieve lower coupling.
 
-**Current protocol version: 2.**
+**Current protocol version: 2.0.0**
 
 ### Changelog
 
-- **2026-12-01** — Added SemVer information and backward compatibility instructions. Started the [Mod Data Repository](mod-data/).
-- **v2** — Defined the typed Blackboard endpoint and how consumers subscribe to value changes.
-- **v1** — Initial release of the GIMP specification.
+- **2026-12-01 (No Version Change)** — Added SemVer information and backward compatibility instructions. Started the [Mod Data Repository](mod-data/).
+- **2026-11-17 (2.0.0)** — Defined the typed Blackboard endpoint and how consumers subscribe to value changes.
+- **2026-11-17 (1.0.0)** — Initial release of the GIMP specification.
 
 ## Mod Data Repository
 
