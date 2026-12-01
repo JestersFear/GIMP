@@ -3,7 +3,7 @@
 GIMP aims to let Gothic 1 Remake mods exchange structured information without
 hardcoding other mods' script classes or requiring every provider to be installed. The idea is to achieve lower coupling.
 
-**Current protocol version: 2.** Version 1 is already used by released mods. The specification below describes v2; v1 endpoints must not be interpreted as v2.
+**Current protocol version: 2.**
 
 ## How it works
 
@@ -17,7 +17,10 @@ A mod can be both at the same time, a provider and consumer.
 A mod exposes data over __one__ interface.
 A mod can consume from __multiple__ sources / providers.
 
-![GIMP provider and consumer overview](assets/pics/GIMP.jpg)
+```mermaid
+flowchart LR
+    Provider["Mod 1 (Provider)"] -->|Exposed mod data| Consumer["Mod 2 (Consumer)"]
+```
 
 ### Provider
 
@@ -103,8 +106,20 @@ Unsubscribe with `Signal.OnComponentActivated.Unbind(this, n"OnRandomChanged")` 
 
 ## Planned data compatibility rules
 
-These rules are planned for a future specification update. For changes to a
-GIMP data contract, providers should increase the mod's **major release version**
+These rules are planned for a future specification update. The data contract
+version should follow [Semantic Versioning (SemVer)](https://semver.org/)
+independently of the mod's release version. Use `MAJOR.MINOR.PATCH` and increment:
+
+- `MAJOR` for incompatible contract changes, such as removing an exposed field.
+- `MINOR` for backward-compatible additions, such as exposing a new field.
+- `PATCH` for backward-compatible fixes.
+
+For example, from `1.2.3`, a breaking change gives `2.0.0`, a compatible addition
+gives `1.3.0`, and a compatible fix gives `1.2.4`. GIMP v2 currently stores
+`moddataversion` as a native integer. The future update needs to define how
+SemVer is represented and how consumers handle existing integer versions.
+
+For changes to a GIMP data contract, providers should increase the mod's **major release version**
 only when they remove an exposed field, move it in the hierarchy, rename it,
 change its type, or change its bounds or allowed values. For example, putting
 a previously top-level value under another key changes its path and breaks
