@@ -1,4 +1,4 @@
-# <img src="assets/pics/GIMP-Repository-Avatar.jpg" alt="" width="64" valign="middle"> Gothic 1 Remake Inter-Mod Protocol (GIMP)
+# <img src="assets/pics/GIMP-Repository-Avatar.jpg" alt="" width="64" valign="middle"> Gothic 1 Remake Inter-Mod Protocol (GIMP) <img src="assets/pics/GIMP-Repository-Avatar.jpg" alt="" width="64" valign="middle">
 
 GIMP aims to let Gothic 1 Remake mods exchange structured information without
 hardcoding other mods' script classes or requiring every provider to be installed. The idea is to achieve lower coupling.
