@@ -23,8 +23,8 @@ Describe what your mod publishes through GIMP.
 | `protocolversion` | Int | `2` |
 | `modid` | String | `exampleauthor.examplemod` |
 | `moddataversion` | Int | `1` |
-| `moddataversion_minor` | Int | `0` |
-| `moddataversion_patch` | Int | `0` |
+| `moddataversionminor` | Int | `0` |
+| `moddataversionpatch` | Int | `0` |
 | `generation` | String | Endpoint instance identifier |
 | `values` | Object | Reference to the data Blackboard |
 

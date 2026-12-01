@@ -51,8 +51,8 @@ The following illustrates the data structure. The actual data lives in Unreal ob
   "protocolversion": 2,
   "modid": "exampleauthor.regeneration",
   "moddataversion": 1,
-  "moddataversion_minor": 0,
-  "moddataversion_patch": 0,
+  "moddataversionminor": 0,
+  "moddataversionpatch": 0,
   "generation": "endpoint-guid",
   "values": {
     "regeneration.health.state": "active",
@@ -65,7 +65,7 @@ The following illustrates the data structure. The actual data lives in Unreal ob
 - `protocol` identifies that the mod supports GIMP
 - `protocolversion` specifies the GIMP format version (`2` for this specification).
 - `modid` identifies the data source and stays stable across updates.
-- `moddataversion`, `moddataversion_minor`, and `moddataversion_patch` are native Int fields for the data contract's major, minor, and patch versions. The data contract is versioned independently of the mod's release version.
+- `moddataversion`, `moddataversionminor`, and `moddataversionpatch` are native Int fields for the data contract's major, minor, and patch versions. The data contract is versioned independently of the mod's release version.
 - `generation` distinguishes endpoint instances; it is **not a shared game-session UUID**. Providers generate a new one when replacing their endpoint.
 - `values` holds documented key/value pairs. Consumers recognize supported contracts and ignore unknown fields.
 
@@ -150,7 +150,7 @@ change its type, or change its bounds or allowed values. For example, putting
 a previously top-level value under another key changes its path and breaks
 existing subscriptions. Increment `moddataversion` for those contract changes.
 Adding fields alone should increment the data contract's minor version
-(`moddataversion_minor`) and reset its patch version to zero.
+(`moddataversionminor`) and reset its patch version to zero.
 
 Consumers should check the provider's **minor release version** as well as its
 major version and the three data version fields. The GIMP v2 envelope does not carry
