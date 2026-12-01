@@ -13,11 +13,13 @@ Data is held in native Unreal objects in memory. No companion mod or data files 
 
 ### Changelog
 
-- `8.4.0-1030` · Data version `2.1.0` adds health and mana bar geometry and publishes the minor and patch version fields.
-- `8.0.0-508` · Added `npcSpeech.enabled` and `playerSpeech.enabled`.
-- `8.0.0-448` · Data version 2 replaced `dialog.enabled` with
+- [`8.4.0-1030`](#hmi-8-4-0-1030) · Data version `2.1.0` adds health and mana bar geometry and publishes the minor and patch version fields.
+- [`8.0.0-508`](#hmi-8-0-0-508) · Added `npcSpeech.enabled` and `playerSpeech.enabled`.
+- [`8.0.0-448`](#hmi-8-0-0-448) · Data version 2 replaced `dialog.enabled` with
   `conversationChoices.enabled` and added `conversationSubtitles.enabled`.
-- `7.3.0-373` · Initial GIMP implementation / data version.
+- [`7.3.0-373`](#hmi-7-3-0-373) · Initial GIMP implementation / data version.
+
+<a name="hmi-8-4-0-1030"></a>
 
 ## Moddataversion 2.1.0 [HMI Version 8.4.0-1030 to LATEST]
 
@@ -77,6 +79,8 @@ and exclude labels, regeneration icons, and other decorations outside the bar.
 | `playerManaBar.height` | Float | `8.4.0-1030` | Height along the viewport Y axis after rotation | NEW |
 | `playerManaBar.orientation` | Int | `8.4.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | NEW |
 
+<a name="hmi-8-0-0-508"></a>
+
 ## Moddataversion 2 [HMI Version 8.0.0-508 - 8.3.0-1026]
 
 ### Provider identification
@@ -119,6 +123,8 @@ These values describe configured functionality, not current screen visibility. F
 
 Health and Mana currently share one functionality toggle.
 
+<a name="hmi-8-0-0-448"></a>
+
 ## Moddataversion 2 [HMI Version 8.0.0-448 - 8.0.0-507]
 
 ### Provider identification
@@ -159,3 +165,41 @@ Each root key below is an Object referencing a widget Blackboard. Each widget Bl
 These values describe configured functionality, not current screen visibility. For example, the Oxygen Bar can be enabled while hidden because the player is on land.
 
 Health and Mana currently share one functionality toggle.
+
+<a name="hmi-7-3-0-373"></a>
+
+## Moddataversion 1 [HMI Version 7.3.0-373 - 7.4.0-435]
+
+### Provider identification
+
+| Field | Native type | Value |
+|---|---|---|
+| Discovery actor tag | Name | `GIMP` |
+| `protocol` | String | `GIMP` |
+| `protocolversion` | Int | `2` |
+| `modid` | String | `gregory1985.hudandmapimprovements` |
+| `moddataversion` | Int | `1` |
+| `generation` | String | GUID identifying the current endpoint instance |
+| `values` | Object | Reference to the data Blackboard |
+
+### Offered values
+
+Each root key is an Object referencing a widget Blackboard. Each widget
+publishes one native Bool, `enabled`, which describes configured functionality.
+
+| Path under `values` | Since build | Meaning | Changelog |
+|---|---|---|---|
+| `minimap.enabled` | `7.3.0-373` | Minimap functionality enabled | NEW |
+| `compass.enabled` | `7.3.0-373` | Compass functionality enabled | NEW |
+| `clock.enabled` | `7.3.0-373` | Clock functionality enabled | NEW |
+| `markers.enabled` | `7.3.0-373` | Custom markers enabled | NEW |
+| `playerHealthBar.enabled` | `7.3.0-373` | Player H/M Bars functionality enabled | NEW |
+| `playerManaBar.enabled` | `7.3.0-373` | Player H/M Bars functionality enabled | NEW |
+| `oxygenBar.enabled` | `7.3.0-373` | Oxygen Bar functionality enabled | NEW |
+| `enemyHealthBar.enabled` | `7.3.0-373` | Enemy Health Bar functionality enabled | NEW |
+| `itemBar.enabled` | `7.3.0-373` | Item Bar functionality enabled | NEW |
+| `auxiliaryItemBar.enabled` | `7.3.0-373` | Item Bar functionality **and** Auxiliary Bar enabled | NEW |
+| `ammoIndicator.enabled` | `7.3.0-373` | Ammo Indicator functionality enabled | NEW |
+| `npcSearch.enabled` | `7.3.0-373` | NPC Search functionality enabled | NEW |
+| `dialog.enabled` | `7.3.0-373` | Dialogue customization enabled | NEW |
+| `notifications.enabled` | `7.3.0-373` | Mod notifications enabled | NEW |

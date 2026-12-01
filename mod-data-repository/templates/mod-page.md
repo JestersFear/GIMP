@@ -10,7 +10,12 @@ Describe what your mod publishes through GIMP.
 
 ### Changelog
 
-- `1.0.0-1` · Initial GIMP implementation / data version.
+Link each changelog entry to its data version section. For each new section,
+use a unique anchor based on its first supported mod build.
+
+- [`1.0.0-1`](#mod-1-0-0-1) · Initial GIMP implementation / data version.
+
+<a name="mod-1-0-0-1"></a>
 
 ## Moddataversion 1.0.0 [Mod Version 1.0.0-1 to LATEST]
 
