@@ -12,7 +12,7 @@ Describe what your mod publishes through GIMP.
 
 - `1.0.0-1` · Initial GIMP implementation / data version.
 
-## Moddataversion 1.0.0 [Mod Version 1.0.0-1 - 1.0.0-1]
+## Moddataversion 1.0.0 [Mod Version 1.0.0-1 to LATEST]
 
 ### Provider identification
 
