@@ -37,8 +37,9 @@ folders and select -Mods=GIMP-Push-Provider,GIMP-Push-Consumer together with
 
 ## Read and rebuild
 
-The source ZIP preserves the folders experiments/value-push/provider and consumer.
-Open Provider.as to follow publication; open Consumer.as to follow discovery,
+Browse the [provider source](provider/GIMP-Push-Provider/Script/Provider.as)
+and [consumer source](consumer/GIMP-Push-Consumer/Script/Consumer.as).
+The provider publishes data and the consumer handles discovery,
 subscription, snapshot copying, queue processing and drawing. Extract the source
 ZIP into an empty folder, then run python tools/package_reference.py to rebuild
 all three ZIPs under Distribution/GIMP/Reference/0.0.1. Python is only needed for

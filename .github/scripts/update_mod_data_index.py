@@ -5,7 +5,7 @@ import re
 import sys
 
 
-DIRECTORY = Path(__file__).resolve().parents[1] / "mod-data-repository"
+DIRECTORY = Path(__file__).resolve().parents[2] / "mod-data-repository"
 START = "<!-- BEGIN GENERATED INDEX -->"
 END = "<!-- END GENERATED INDEX -->"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -52,7 +52,7 @@ def main():
         updated = generate(DIRECTORY)
         if updated != index.read_text(encoding="utf-8"):
             if args.check:
-                raise ValueError("The mod-data index needs regeneration. Run tools/update_mod_data_index.py.")
+                raise ValueError("The mod-data index needs regeneration. Run .github/scripts/update_mod_data_index.py.")
             index.write_text(updated, encoding="utf-8", newline="\n")
         print("Mod-data entries and index are valid.")
     except (OSError, ValueError) as error:

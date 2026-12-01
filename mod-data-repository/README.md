@@ -6,7 +6,7 @@ Check the provider's page before subscribing to a field.
 ## How to submit / update / remove a mod
 
 1. [Fork GIMP](https://github.com/g1r-modcommunity/GIMP/fork).
-2. For a new mod, copy the [mod page template](../docs/mod-data-template.md)
+2. For a new mod, copy the [mod page template](templates/mod-page.md)
    to `mod-data-repository/my-mod.md`. Use a lowercase, hyphenated filename. For an
    update, edit your existing page and add a changelog line. To remove an
    entry, delete its page from your fork.
