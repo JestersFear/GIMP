@@ -47,35 +47,35 @@ The geometry fields use DPI-adjusted viewport UI units with the origin at the
 viewport’s top-left. They describe the HMI bar layout even when a bar is hidden
 and exclude labels, regeneration icons, and other decorations outside the bar.
 
-| Path under `values` | Native type | Since build | Meaning | Breaking Change |
+| Path under `values` | Native type | Since build | Meaning | Changelog |
 |---|---|---|---|---|
-| `minimap.enabled` | Bool | `8.0.0-448` | Minimap functionality enabled | |
-| `compass.enabled` | Bool | `8.0.0-448` | Compass functionality enabled | |
-| `clock.enabled` | Bool | `8.0.0-448` | Clock functionality enabled | |
-| `markers.enabled` | Bool | `8.0.0-448` | Custom markers enabled | |
-| `playerHealthBar.enabled` | Bool | `8.0.0-448` | Player H/M Bars functionality enabled | |
-| `playerManaBar.enabled` | Bool | `8.0.0-448` | Player H/M Bars functionality enabled | |
-| `oxygenBar.enabled` | Bool | `8.0.0-448` | Oxygen Bar functionality enabled | |
-| `enemyHealthBar.enabled` | Bool | `8.0.0-448` | Enemy Health Bar functionality enabled | |
-| `itemBar.enabled` | Bool | `8.0.0-448` | Item Bar functionality enabled | |
-| `auxiliaryItemBar.enabled` | Bool | `8.0.0-448` | Item Bar functionality **and** Auxiliary Bar enabled | |
-| `ammoIndicator.enabled` | Bool | `8.0.0-448` | Ammo Indicator functionality enabled | |
-| `npcSearch.enabled` | Bool | `8.0.0-448` | NPC Search functionality enabled | |
-| `conversationChoices.enabled` | Bool | `8.0.0-448` | Conversation Choices customization enabled | |
-| `conversationSubtitles.enabled` | Bool | `8.0.0-448` | Conversation Subtitles customization enabled and Gothic subtitles enabled | |
-| `npcSpeech.enabled` | Bool | `8.0.0-508` | NPC Speech customization enabled and Gothic speech balloons enabled | |
-| `playerSpeech.enabled` | Bool | `8.0.0-508` | Player Speech customization enabled and Gothic player speech bubbles enabled | |
-| `notifications.enabled` | Bool | `8.0.0-448` | Mod notifications enabled | |
-| `playerHealthBar.x` | Float | `8.3.0-1030` | X coordinate of the bar’s top-left corner | |
-| `playerHealthBar.y` | Float | `8.3.0-1030` | Y coordinate of the bar’s top-left corner | |
-| `playerHealthBar.width` | Float | `8.3.0-1030` | Width along the viewport X axis after rotation | |
-| `playerHealthBar.height` | Float | `8.3.0-1030` | Height along the viewport Y axis after rotation | |
-| `playerHealthBar.orientation` | Int | `8.3.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | |
-| `playerManaBar.x` | Float | `8.3.0-1030` | X coordinate of the bar’s top-left corner | |
-| `playerManaBar.y` | Float | `8.3.0-1030` | Y coordinate of the bar’s top-left corner | |
-| `playerManaBar.width` | Float | `8.3.0-1030` | Width along the viewport X axis after rotation | |
-| `playerManaBar.height` | Float | `8.3.0-1030` | Height along the viewport Y axis after rotation | |
-| `playerManaBar.orientation` | Int | `8.3.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | |
+| `minimap.enabled` | Bool | `8.0.0-448` | Minimap functionality enabled | - |
+| `compass.enabled` | Bool | `8.0.0-448` | Compass functionality enabled | - |
+| `clock.enabled` | Bool | `8.0.0-448` | Clock functionality enabled | - |
+| `markers.enabled` | Bool | `8.0.0-448` | Custom markers enabled | - |
+| `playerHealthBar.enabled` | Bool | `8.0.0-448` | Player H/M Bars functionality enabled | - |
+| `playerManaBar.enabled` | Bool | `8.0.0-448` | Player H/M Bars functionality enabled | - |
+| `oxygenBar.enabled` | Bool | `8.0.0-448` | Oxygen Bar functionality enabled | - |
+| `enemyHealthBar.enabled` | Bool | `8.0.0-448` | Enemy Health Bar functionality enabled | - |
+| `itemBar.enabled` | Bool | `8.0.0-448` | Item Bar functionality enabled | - |
+| `auxiliaryItemBar.enabled` | Bool | `8.0.0-448` | Item Bar functionality **and** Auxiliary Bar enabled | - |
+| `ammoIndicator.enabled` | Bool | `8.0.0-448` | Ammo Indicator functionality enabled | - |
+| `npcSearch.enabled` | Bool | `8.0.0-448` | NPC Search functionality enabled | - |
+| `conversationChoices.enabled` | Bool | `8.0.0-448` | Conversation Choices customization enabled | - |
+| `conversationSubtitles.enabled` | Bool | `8.0.0-448` | Conversation Subtitles customization enabled and Gothic subtitles enabled | - |
+| `npcSpeech.enabled` | Bool | `8.0.0-508` | NPC Speech customization enabled and Gothic speech balloons enabled | - |
+| `playerSpeech.enabled` | Bool | `8.0.0-508` | Player Speech customization enabled and Gothic player speech bubbles enabled | - |
+| `notifications.enabled` | Bool | `8.0.0-448` | Mod notifications enabled | - |
+| `playerHealthBar.x` | Float | `8.3.0-1030` | X coordinate of the bar’s top-left corner | NEW |
+| `playerHealthBar.y` | Float | `8.3.0-1030` | Y coordinate of the bar’s top-left corner | NEW |
+| `playerHealthBar.width` | Float | `8.3.0-1030` | Width along the viewport X axis after rotation | NEW |
+| `playerHealthBar.height` | Float | `8.3.0-1030` | Height along the viewport Y axis after rotation | NEW |
+| `playerHealthBar.orientation` | Int | `8.3.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | NEW |
+| `playerManaBar.x` | Float | `8.3.0-1030` | X coordinate of the bar’s top-left corner | NEW |
+| `playerManaBar.y` | Float | `8.3.0-1030` | Y coordinate of the bar’s top-left corner | NEW |
+| `playerManaBar.width` | Float | `8.3.0-1030` | Width along the viewport X axis after rotation | NEW |
+| `playerManaBar.height` | Float | `8.3.0-1030` | Height along the viewport Y axis after rotation | NEW |
+| `playerManaBar.orientation` | Int | `8.3.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | NEW |
 
 ## Moddataversion 2 [HMI Version 8.0.0-448 - 8.3.0-1026]
 
@@ -95,25 +95,26 @@ and exclude labels, regeneration icons, and other decorations outside the bar.
 
 Each root key below is an Object referencing a widget Blackboard. Each widget Blackboard has one native **Bool** key, `enabled`, which can be `true` or `false`.
 
-| Path under `values` | Since build | Meaning | Breaking Change |
+| Path under `values` | Since build | Meaning | Changelog |
 |---|---|---|---|
-| `minimap.enabled` | `8.0.0-448` | Minimap functionality enabled | |
-| `compass.enabled` | `8.0.0-448` | Compass functionality enabled | |
-| `clock.enabled` | `8.0.0-448` | Clock functionality enabled | |
-| `markers.enabled` | `8.0.0-448` | Custom markers enabled | |
-| `playerHealthBar.enabled` | `8.0.0-448` | Player H/M Bars functionality enabled | |
-| `playerManaBar.enabled` | `8.0.0-448` | Player H/M Bars functionality enabled | |
-| `oxygenBar.enabled` | `8.0.0-448` | Oxygen Bar functionality enabled | |
-| `enemyHealthBar.enabled` | `8.0.0-448` | Enemy Health Bar functionality enabled | |
-| `itemBar.enabled` | `8.0.0-448` | Item Bar functionality enabled | |
-| `auxiliaryItemBar.enabled` | `8.0.0-448` | Item Bar functionality **and** Auxiliary Bar enabled | |
-| `ammoIndicator.enabled` | `8.0.0-448` | Ammo Indicator functionality enabled | |
-| `npcSearch.enabled` | `8.0.0-448` | NPC Search functionality enabled | |
-| `conversationChoices.enabled` | `8.0.0-448` | Conversation Choices customization enabled | |
-| `conversationSubtitles.enabled` | `8.0.0-448` | Conversation Subtitles customization enabled and Gothic subtitles enabled | |
-| `npcSpeech.enabled` | `8.0.0-508` | NPC Speech customization enabled and Gothic speech balloons enabled | |
-| `playerSpeech.enabled` | `8.0.0-508` | Player Speech customization enabled and Gothic player speech bubbles enabled | |
-| `notifications.enabled` | `8.0.0-448` | Mod notifications enabled | |
+| `minimap.enabled` | `8.0.0-448` | Minimap functionality enabled | - |
+| `compass.enabled` | `8.0.0-448` | Compass functionality enabled | - |
+| `clock.enabled` | `8.0.0-448` | Clock functionality enabled | - |
+| `markers.enabled` | `8.0.0-448` | Custom markers enabled | - |
+| `playerHealthBar.enabled` | `8.0.0-448` | Player H/M Bars functionality enabled | - |
+| `playerManaBar.enabled` | `8.0.0-448` | Player H/M Bars functionality enabled | - |
+| `oxygenBar.enabled` | `8.0.0-448` | Oxygen Bar functionality enabled | - |
+| `enemyHealthBar.enabled` | `8.0.0-448` | Enemy Health Bar functionality enabled | - |
+| `itemBar.enabled` | `8.0.0-448` | Item Bar functionality enabled | - |
+| `auxiliaryItemBar.enabled` | `8.0.0-448` | Item Bar functionality **and** Auxiliary Bar enabled | - |
+| `ammoIndicator.enabled` | `8.0.0-448` | Ammo Indicator functionality enabled | - |
+| `npcSearch.enabled` | `8.0.0-448` | NPC Search functionality enabled | - |
+| ~~`dialog.enabled`~~ | `7.3.0-373` | Dialogue customization enabled | DELETED<br>Replaced by `conversationChoices.enabled` in `8.0.0-448`. |
+| `conversationChoices.enabled` | `8.0.0-448` | Conversation Choices customization enabled | NEW |
+| `conversationSubtitles.enabled` | `8.0.0-448` | Conversation Subtitles customization enabled and Gothic subtitles enabled | NEW |
+| `npcSpeech.enabled` | `8.0.0-508` | NPC Speech customization enabled and Gothic speech balloons enabled | NEW |
+| `playerSpeech.enabled` | `8.0.0-508` | Player Speech customization enabled and Gothic player speech bubbles enabled | NEW |
+| `notifications.enabled` | `8.0.0-448` | Mod notifications enabled | - |
 
 These values describe configured functionality, not current screen visibility. For example, the Oxygen Bar can be enabled while hidden because the player is on land.
 

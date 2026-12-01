@@ -12,7 +12,10 @@ Check the provider's page before subscribing to a field.
    entry, delete its page from your fork.
 3. Use your mod name as the first heading and its published `modid` in each
    Provider identification table. Document the covered builds and each exposed
-   field's path, type and meaning. Mark any breaking changes.
+   field's path, type and meaning. In the **Changelog** column, use `-` for
+   unchanged fields, `NEW` for additions, `CHANGE` with a description, or
+   `DELETED` with the old path struck through. Give the replacement path when
+   a field was renamed, moved, or superseded.
    For a new data version, add a section with the first supported mod version
    and `LATEST` as the end of the range. In the previous section, replace
    `LATEST` with the last mod version that supported that data version.
