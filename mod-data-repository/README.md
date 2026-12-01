@@ -13,6 +13,9 @@ Check the provider's page before subscribing to a field.
 3. Use your mod name as the first heading and its published `modid` in each
    Provider identification table. Document the covered builds and each exposed
    field's path, type and meaning. Mark any breaking changes.
+   For a new data version, add a section with the first supported mod version
+   and `LATEST` as the end of the range. In the previous section, replace
+   `LATEST` with the last mod version that supported that data version.
 4. Open a pull request from your fork into GIMP's `main` branch. The pull
    request check validates the entries and previews the generated index. Leave
    the table below to the index generator.
