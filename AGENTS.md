@@ -24,3 +24,15 @@ Read README.md and HANDOFF.md. Preserve the user's existing edits.
 - Generated artwork is separate; preserve assets unless explicitly requested otherwise.
 
 Checkout location is the user-requested workspace GIMP/ path. Do not move it.
+
+## HMI mod data page updates
+
+Update `mod-data/hud-and-map-improvements.md` when publishing a new GIMP data contract.
+
+- Add one summary line to the introductory changelog, newest first. Keep the Source links in the introduction.
+- Put the newest version section first. Use the heading
+  `Moddataversion MAJOR.MINOR.PATCH [HMI Version MAJOR.MINOR.PATCH-BUILD - MAJOR.MINOR.PATCH-BUILD]`
+  with the verified first and last HMI builds covered. Use the actual integer for historical versions that published an integer.
+- Include two subsections per version, **Provider identification** and **Offered values**.
+- Include a **Breaking Change** column in the offered values table. Leave it empty for compatible rows. For changes that trigger a major data-version bump, start the cell with **Yes** and summarize the reason, such as a changed type, changed bounds, renamed field, or moved path.
+- Keep removed fields and former paths in the new version's table with their old paths struck through. Mark each **Yes** and explain what happened, such as **Yes — removed** or **Yes — renamed to `new.path`**. List the replacement at its current path.
