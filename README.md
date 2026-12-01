@@ -1,4 +1,4 @@
-<h1 align="center">Gothic 1 Remake Inter-Mod Protocol (GIMP)</h1>
+<h1 align="center"><img src="https://raw.githubusercontent.com/g1r-modcommunity/GIMP/c40e5be2a6bd0dbfb8225a39c82e7608c83fb1d0/assets/pics/GIMP-Repository-Avatar.jpg" alt="" width="64" valign="middle"> Gothic 1 Remake Inter-Mod Protocol (GIMP) <img src="https://raw.githubusercontent.com/g1r-modcommunity/GIMP/c40e5be2a6bd0dbfb8225a39c82e7608c83fb1d0/assets/pics/GIMP-Repository-Avatar.jpg" alt="" width="64" valign="middle"></h1>
 
 GIMP aims to let Gothic 1 Remake mods exchange structured information without
 hardcoding other mods' script classes or requiring every provider to be installed. The idea is to achieve lower coupling.
