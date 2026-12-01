@@ -13,13 +13,13 @@ Data is held in native Unreal objects in memory. No companion mod or data files 
 
 ### Changelog
 
-- `8.3.0-1030` · Data version `2.1.0` adds health and mana bar geometry and publishes the minor and patch version fields. This is a development build.
+- `8.4.0-1030` · Data version `2.1.0` adds health and mana bar geometry and publishes the minor and patch version fields.
 - `8.0.0-508` · Added `npcSpeech.enabled` and `playerSpeech.enabled`.
 - `8.0.0-448` · Data version 2 replaced `dialog.enabled` with
   `conversationChoices.enabled` and added `conversationSubtitles.enabled`.
 - `7.3.0-373` · Initial GIMP implementation / data version.
 
-## Moddataversion 2.1.0 [HMI Version 8.3.0-1030 to LATEST]
+## Moddataversion 2.1.0 [HMI Version 8.4.0-1030 to LATEST]
 
 ### Provider identification
 
@@ -66,16 +66,16 @@ and exclude labels, regeneration icons, and other decorations outside the bar.
 | `npcSpeech.enabled` | Bool | `8.0.0-508` | NPC Speech customization enabled and Gothic speech balloons enabled | - |
 | `playerSpeech.enabled` | Bool | `8.0.0-508` | Player Speech customization enabled and Gothic player speech bubbles enabled | - |
 | `notifications.enabled` | Bool | `8.0.0-448` | Mod notifications enabled | - |
-| `playerHealthBar.x` | Float | `8.3.0-1030` | X coordinate of the bar’s top-left corner | NEW |
-| `playerHealthBar.y` | Float | `8.3.0-1030` | Y coordinate of the bar’s top-left corner | NEW |
-| `playerHealthBar.width` | Float | `8.3.0-1030` | Width along the viewport X axis after rotation | NEW |
-| `playerHealthBar.height` | Float | `8.3.0-1030` | Height along the viewport Y axis after rotation | NEW |
-| `playerHealthBar.orientation` | Int | `8.3.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | NEW |
-| `playerManaBar.x` | Float | `8.3.0-1030` | X coordinate of the bar’s top-left corner | NEW |
-| `playerManaBar.y` | Float | `8.3.0-1030` | Y coordinate of the bar’s top-left corner | NEW |
-| `playerManaBar.width` | Float | `8.3.0-1030` | Width along the viewport X axis after rotation | NEW |
-| `playerManaBar.height` | Float | `8.3.0-1030` | Height along the viewport Y axis after rotation | NEW |
-| `playerManaBar.orientation` | Int | `8.3.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | NEW |
+| `playerHealthBar.x` | Float | `8.4.0-1030` | X coordinate of the bar’s top-left corner | NEW |
+| `playerHealthBar.y` | Float | `8.4.0-1030` | Y coordinate of the bar’s top-left corner | NEW |
+| `playerHealthBar.width` | Float | `8.4.0-1030` | Width along the viewport X axis after rotation | NEW |
+| `playerHealthBar.height` | Float | `8.4.0-1030` | Height along the viewport Y axis after rotation | NEW |
+| `playerHealthBar.orientation` | Int | `8.4.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | NEW |
+| `playerManaBar.x` | Float | `8.4.0-1030` | X coordinate of the bar’s top-left corner | NEW |
+| `playerManaBar.y` | Float | `8.4.0-1030` | Y coordinate of the bar’s top-left corner | NEW |
+| `playerManaBar.width` | Float | `8.4.0-1030` | Width along the viewport X axis after rotation | NEW |
+| `playerManaBar.height` | Float | `8.4.0-1030` | Height along the viewport Y axis after rotation | NEW |
+| `playerManaBar.orientation` | Int | `8.4.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | NEW |
 
 ## Moddataversion 2 [HMI Version 8.0.0-448 - 8.3.0-1026]
 
