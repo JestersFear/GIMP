@@ -5,6 +5,17 @@ hardcoding other mods' script classes or requiring every provider to be installe
 
 **Current protocol version: 2.**
 
+### Changelog
+
+- **2026-12-01** — Added SemVer information and backward compatibility instructions. Started the [Mod Data Repository](mod-data/).
+- **v2** — Defined the typed Blackboard endpoint and how consumers subscribe to value changes.
+- **v1** — Initial release of the GIMP specification.
+
+## Mod Data Repository
+
+The [mod data repository](mod-data/) records each provider's full data
+structure, the versions and builds that expose it, and its GIMP changelog.
+
 ## How it works
 
 ### Basics
@@ -133,11 +144,6 @@ On discovery, upgrade, and endpoint replacement, verify that each previously
 subscribed field still exists at the expected path with the expected type and
 signal. Treat a missing or incompatible field as unavailable and keep valid
 subscriptions working.
-
-## Mod data repository
-
-The [mod data repository](mod-data/) records each provider's full data
-structure, the versions and builds that expose it, and its GIMP changelog.
 
 ## Reference implementation
 

@@ -25,6 +25,11 @@ Read README.md and HANDOFF.md. Preserve the user's existing edits.
 
 Checkout location is the user-requested workspace GIMP/ path. Do not move it.
 
+## Main README changelog
+
+For future changes, ask the user whether they want an entry added to the main
+README changelog. Add an entry only after the user explicitly approves it.
+
 ## HMI mod data page updates
 
 Update `mod-data/hud-and-map-improvements.md` when publishing a new GIMP data contract.
