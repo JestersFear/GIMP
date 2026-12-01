@@ -7,6 +7,7 @@ hardcoding other mods' script classes or requiring every provider to be installe
 
 ### Changelog
 
+- **2026-12-01 (Protocol v2)** — Defined integer major, minor, and patch fields for SemVer data contracts.
 - **2026-12-01 (No Version Change)** — Added SemVer information and backward compatibility instructions. Started the [Mod Data Repository](mod-data-repository/).
 - **2026-11-17 (Protocol v2)** — Defined the typed Blackboard endpoint and how consumers subscribe to value changes.
 - **2026-11-17 (Protocol v1)** — Initial release of the GIMP specification.
@@ -51,6 +52,8 @@ The following illustrates the data structure. The actual data lives in Unreal ob
   "protocolversion": 2,
   "modid": "exampleauthor.regeneration",
   "moddataversion": 1,
+  "moddataversion_minor": 0,
+  "moddataversion_patch": 0,
   "generation": "endpoint-guid",
   "values": {
     "regeneration.health.state": "active",
@@ -63,7 +66,7 @@ The following illustrates the data structure. The actual data lives in Unreal ob
 - `protocol` identifies that the mod supports GIMP
 - `protocolversion` specifies the GIMP format version (`2` for this specification).
 - `modid` identifies the data source and stays stable across updates.
-- `moddataversion` identifies the version of the mod's data contract, independently of its release version. Increase it for breaking changes to keys, types, units or meaning; optional new keys can remain compatible.
+- `moddataversion`, `moddataversion_minor`, and `moddataversion_patch` are native Int fields for the data contract's major, minor, and patch versions. The data contract is versioned independently of the mod's release version.
 - `generation` distinguishes endpoint instances; it is **not a shared game-session UUID**. Providers generate a new one when replacing their endpoint.
 - `values` holds documented key/value pairs. Consumers recognize supported contracts and ignore unknown fields.
 
@@ -73,7 +76,7 @@ To consume GIMP-compatible data, a mod:
 
 1. Discovers providers the next gameplay tick after `HandleReadyForPlay()` by calling `Gameplay::GetAllActorsWithTag(n"GIMP", Endpoints)`. An optional second scan after 10 gameplay seconds catches delayed providers; it cannot guarantee finding providers that appear later still.
 2. Checks `protocol == "GIMP"` and `protocolversion == 2` before reading v2-specific fields or subscribing. Skip other versions unless a separate compatibility implementation supports them.
-3. Checks `modid` to identify sources and `moddataversion` to confirm that their data contract is supported.
+3. Checks `modid` to identify sources, then validates the native types and compares the data contract's major, minor, and patch numbers.
 4. It then checks the key/data-store `values` for keys it wants to subscribe to.
 5. When a value changes, the provider informs the registered consumer of which key changed and provides the change in the form: `key`, `value`. The consumer can then either act on that information directly, defer it to a queue or discard the value and poll the data himself upon receiving the notification.
 
@@ -84,7 +87,7 @@ The discovery tag stays `GIMP` for every protocol version; the endpoint's `proto
 ### How data is stored
 
 The current tested representation uses native `UBlackboardComponent` objects:
-- The tagged actor's Blackboard stores `protocol`, `modid` and `generation` as strings, and `protocolversion` and `moddataversion` as integers.
+- The tagged actor's Blackboard stores `protocol`, `modid`, and `generation` as native Strings. It stores `protocolversion` and all three data version fields as native Ints. Validate each Blackboard entry type before reading it.
 - Its `values` entry holds an object reference to another Blackboard containing the actual key/value pairs.
 - Value keys have explicit types: string or number (`float32` in this implementation). For example, use `GetValueAsString()` and `GetValueAsFloat()` to read them.
 - Providers define the key names and types in `UBlackboardData` and initialize each Blackboard through `AAIController.UseBlackboard()`. This is the tested carrier; consumers only need native ModKit types, not the provider's custom script classes. Both sides must agree on each key's meaning, type and units. A notification therefore needs no separate `type` field: consumers use the supported data contract and validate the native entry type before reading it.
@@ -101,7 +104,7 @@ if (IsValid(Signal))
     Signal.OnComponentActivated.AddUFunction(this, n"OnRandomChanged");
 ```
 
-Read the current stored value once after subscribing. Subsequent notifications carry a separate native Blackboard snapshot containing `key` and its typed `value`. The event's component parameter refers to this snapshot, not the provider's current value store.
+Read the current stored value once after subscribing. Subsequent notifications carry a separate native Blackboard snapshot containing `key` and its typed `value`. The event's component parameter refers to this snapshot, not the provider's current value store. If a snapshot includes the data contract version, include all three native Int fields with the same values as the envelope.
 
 Declare the callback as `UFUNCTION() void OnRandomChanged(UActorComponent Component, bool Reset)`. Cast `Component` to `UBlackboardComponent`, validate it, then read the key and value using the type defined by the data contract.
 
@@ -117,10 +120,9 @@ Callbacks run synchronously. The snapshot is borrowed for the callback: **copy i
 
 Unsubscribe with `Signal.OnComponentActivated.Unbind(this, n"OnRandomChanged")` when no longer interested or before discarding a valid endpoint. Missing or unsupported providers simply mean unavailable data; the consumer must still work without them.
 
-## Planned data compatibility rules
+## Data compatibility and versioning
 
-These rules are planned for a future specification update. The data contract
-version should follow [Semantic Versioning (SemVer)](https://semver.org/)
+The data contract version follows [Semantic Versioning (SemVer)](https://semver.org/)
 independently of the mod's release version. Use `MAJOR.MINOR.PATCH` and increment:
 
 - `MAJOR` for incompatible contract changes, such as removing an exposed field.
@@ -128,9 +130,20 @@ independently of the mod's release version. Use `MAJOR.MINOR.PATCH` and incremen
 - `PATCH` for backward-compatible fixes.
 
 For example, from `1.2.3`, a breaking change gives `2.0.0`, a compatible addition
-gives `1.3.0`, and a compatible fix gives `1.2.4`. GIMP v2 currently stores
-`moddataversion` as a native integer. The future update needs to define how
-SemVer is represented and how consumers handle existing integer versions.
+gives `1.3.0`, and a compatible fix gives `1.2.4`. Compare versions using
+the three non-negative integers in order. For example, `2.10.0` sorts after
+`2.9.0`. Incrementing major resets minor and patch to zero. Incrementing minor
+resets patch to zero.
+
+### Legacy integer revisions
+
+Earlier GIMP v2 providers published only the integer `moddataversion`.
+When both new keys are absent, consumers can default minor and patch to zero
+for a legacy provider revision they explicitly support. If either new field is
+present, require both to exist and validate all three as non-negative Ints.
+Providers adopting this specification publish all three fields, including zeros.
+
+### Mod release versions and subscribed fields
 
 For changes to a GIMP data contract, providers should increase the mod's **major release version**
 only when they remove an exposed field, move it in the hierarchy, rename it,
@@ -156,7 +169,7 @@ Try the small provider and consumer to see pushed values and delayed queue proce
 - [Complete source ZIP](reference-implementation/2/GIMP-Reference-Sources-0.0.1.zip)
 - [Installation and usage](reference-implementation/2/README.md), [browse the source](reference-implementation/2/#read-and-rebuild), [checksums](reference-implementation/2/SHA256SUMS.txt)
 
-These examples use **protocolversion 2**, `modid`, `values` and `moddataversion`. Notification types come from the supported data contract; no separate `type` field is sent. The package0.0.1 downloads have been refreshed in place for v2. They are test references, not a production-ready library: allocation costs and save/world-transition cleanup still need validation.
+These examples use **protocolversion 2** and publish only the legacy integer `moddataversion`. Their source and ZIPs demonstrate the earlier layout. Notification types come from the supported data contract; no separate `type` field is sent. The package0.0.1 downloads have been refreshed in place for v2. They are test references, not a production-ready library: allocation costs and save/world-transition cleanup still need validation.
 
 ## References
 GIMP is compatible with the [Official Gothic 1 Remake ModKit](https://github.com/AlkimiaInteractive/G1R-Modkit)

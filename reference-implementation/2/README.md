@@ -53,7 +53,9 @@ numeric and string snapshots; consumer copies were processed after three seconds
 while newer events had already arrived. No JSON serialization or filesystem reads
 are used to exchange provider data.
 
-This reference uses protocolversion2, modid, values and moddataversion1.
+This reference uses protocol version 2 and publishes only the legacy Int
+`moddataversion` value `1`. The current specification adds separate Int fields
+for the minor and patch versions.
 Notifications contain a key and its typed value, with no separate type field.
 The consumer knows random is a number and state is a string from the supported
 contract and checks the native value-entry type before reading. Package0.0.1
