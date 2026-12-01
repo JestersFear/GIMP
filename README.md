@@ -150,10 +150,11 @@ only when they remove an exposed field, move it in the hierarchy, rename it,
 change its type, or change its bounds or allowed values. For example, putting
 a previously top-level value under another key changes its path and breaks
 existing subscriptions. Increment `moddataversion` for those contract changes.
-Adding fields alone should increment only `moddataversion`.
+Adding fields alone should increment the data contract's minor version
+(`moddataversion_minor`) and reset its patch version to zero.
 
 Consumers should check the provider's **minor release version** as well as its
-major version and `moddataversion`. The current GIMP v2 envelope does not carry
+major version and the three data version fields. The GIMP v2 envelope does not carry
 the mod release version, so use the provider's release metadata when available.
 On discovery, upgrade, and endpoint replacement, verify that each previously
 subscribed field still exists at the expected path with the expected type and
