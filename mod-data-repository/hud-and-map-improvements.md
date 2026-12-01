@@ -77,7 +77,49 @@ and exclude labels, regeneration icons, and other decorations outside the bar.
 | `playerManaBar.height` | Float | `8.4.0-1030` | Height along the viewport Y axis after rotation | NEW |
 | `playerManaBar.orientation` | Int | `8.4.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | NEW |
 
-## Moddataversion 2 [HMI Version 8.0.0-448 - 8.3.0-1026]
+## Moddataversion 2 [HMI Version 8.0.0-508 - 8.3.0-1026]
+
+### Provider identification
+
+| Field | Native type | Value |
+|---|---|---|
+| Discovery actor tag | Name | `GIMP` |
+| `protocol` | String | `GIMP` |
+| `protocolversion` | Int | `2` |
+| `modid` | String | `gregory1985.hudandmapimprovements` |
+| `moddataversion` | Int | `2` |
+| `generation` | String | GUID identifying the current endpoint instance |
+| `values` | Object | Reference to the data Blackboard |
+
+### Offered values
+
+Each root key below is an Object referencing a widget Blackboard. Each widget Blackboard has one native **Bool** key, `enabled`, which can be `true` or `false`.
+
+| Path under `values` | Since build | Meaning | Changelog |
+|---|---|---|---|
+| `minimap.enabled` | `8.0.0-448` | Minimap functionality enabled | - |
+| `compass.enabled` | `8.0.0-448` | Compass functionality enabled | - |
+| `clock.enabled` | `8.0.0-448` | Clock functionality enabled | - |
+| `markers.enabled` | `8.0.0-448` | Custom markers enabled | - |
+| `playerHealthBar.enabled` | `8.0.0-448` | Player H/M Bars functionality enabled | - |
+| `playerManaBar.enabled` | `8.0.0-448` | Player H/M Bars functionality enabled | - |
+| `oxygenBar.enabled` | `8.0.0-448` | Oxygen Bar functionality enabled | - |
+| `enemyHealthBar.enabled` | `8.0.0-448` | Enemy Health Bar functionality enabled | - |
+| `itemBar.enabled` | `8.0.0-448` | Item Bar functionality enabled | - |
+| `auxiliaryItemBar.enabled` | `8.0.0-448` | Item Bar functionality **and** Auxiliary Bar enabled | - |
+| `ammoIndicator.enabled` | `8.0.0-448` | Ammo Indicator functionality enabled | - |
+| `npcSearch.enabled` | `8.0.0-448` | NPC Search functionality enabled | - |
+| `conversationChoices.enabled` | `8.0.0-448` | Conversation Choices customization enabled | - |
+| `conversationSubtitles.enabled` | `8.0.0-448` | Conversation Subtitles customization enabled and Gothic subtitles enabled | - |
+| `npcSpeech.enabled` | `8.0.0-508` | NPC Speech customization enabled and Gothic speech balloons enabled | NEW |
+| `playerSpeech.enabled` | `8.0.0-508` | Player Speech customization enabled and Gothic player speech bubbles enabled | NEW |
+| `notifications.enabled` | `8.0.0-448` | Mod notifications enabled | - |
+
+These values describe configured functionality, not current screen visibility. For example, the Oxygen Bar can be enabled while hidden because the player is on land.
+
+Health and Mana currently share one functionality toggle.
+
+## Moddataversion 2 [HMI Version 8.0.0-448 - 8.0.0-507]
 
 ### Provider identification
 
@@ -112,8 +154,6 @@ Each root key below is an Object referencing a widget Blackboard. Each widget Bl
 | ~~`dialog.enabled`~~ | `7.3.0-373` | Dialogue customization enabled | DELETED<br>Replaced by `conversationChoices.enabled` in `8.0.0-448`. |
 | `conversationChoices.enabled` | `8.0.0-448` | Conversation Choices customization enabled | NEW |
 | `conversationSubtitles.enabled` | `8.0.0-448` | Conversation Subtitles customization enabled and Gothic subtitles enabled | NEW |
-| `npcSpeech.enabled` | `8.0.0-508` | NPC Speech customization enabled and Gothic speech balloons enabled | NEW |
-| `playerSpeech.enabled` | `8.0.0-508` | Player Speech customization enabled and Gothic player speech bubbles enabled | NEW |
 | `notifications.enabled` | `8.0.0-448` | Mod notifications enabled | - |
 
 These values describe configured functionality, not current screen visibility. For example, the Oxygen Bar can be enabled while hidden because the player is on land.
