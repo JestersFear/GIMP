@@ -2,7 +2,7 @@
 
 ## Introduction
 
-HUD and Map Improvements publishes widget functionality states through [Gothic Inter-Mod Protocol (GIMP)](https://github.com/gcatellani/GIMP).
+HUD and Map Improvements publishes widget functionality states and player bar geometry through [Gothic Inter-Mod Protocol (GIMP)](https://github.com/g1r-modcommunity/GIMP).
 
 Data is held in native Unreal objects in memory. No companion mod or data files are required.
 
@@ -13,10 +13,69 @@ Data is held in native Unreal objects in memory. No companion mod or data files 
 
 ### Changelog
 
+- `8.3.0-1030` · Data version `2.1.0` adds health and mana bar geometry and publishes the minor and patch version fields. This is a development build.
 - `8.0.0-508` · Added `npcSpeech.enabled` and `playerSpeech.enabled`.
 - `8.0.0-448` · Data version 2 replaced `dialog.enabled` with
   `conversationChoices.enabled` and added `conversationSubtitles.enabled`.
 - `7.3.0-373` · Initial GIMP implementation / data version.
+
+## Moddataversion 2.1.0 [HMI Version 8.3.0-1030 to LATEST]
+
+### Provider identification
+
+| Field | Native type | Value |
+|---|---|---|
+| Discovery actor tag | Name | `GIMP` |
+| `protocol` | String | `GIMP` |
+| `protocolversion` | Int | `2` |
+| `modid` | String | `gregory1985.hudandmapimprovements` |
+| `moddataversion` | Int | `2` |
+| `moddataversionminor` | Int | `1` |
+| `moddataversionpatch` | Int | `0` |
+| `generation` | String | GUID identifying the current endpoint instance |
+| `values` | Object | Reference to the data Blackboard |
+
+
+
+### Offered values
+
+Each root key is an Object referencing a widget Blackboard. The `enabled`
+fields describe configured functionality. Health and mana share one
+functionality toggle.
+
+The geometry fields use DPI-adjusted viewport UI units with the origin at the
+viewport’s top-left. They describe the HMI bar layout even when a bar is hidden
+and exclude labels, regeneration icons, and other decorations outside the bar.
+
+| Path under `values` | Native type | Since build | Meaning | Breaking Change |
+|---|---|---|---|---|
+| `minimap.enabled` | Bool | `8.0.0-448` | Minimap functionality enabled | |
+| `compass.enabled` | Bool | `8.0.0-448` | Compass functionality enabled | |
+| `clock.enabled` | Bool | `8.0.0-448` | Clock functionality enabled | |
+| `markers.enabled` | Bool | `8.0.0-448` | Custom markers enabled | |
+| `playerHealthBar.enabled` | Bool | `8.0.0-448` | Player H/M Bars functionality enabled | |
+| `playerManaBar.enabled` | Bool | `8.0.0-448` | Player H/M Bars functionality enabled | |
+| `oxygenBar.enabled` | Bool | `8.0.0-448` | Oxygen Bar functionality enabled | |
+| `enemyHealthBar.enabled` | Bool | `8.0.0-448` | Enemy Health Bar functionality enabled | |
+| `itemBar.enabled` | Bool | `8.0.0-448` | Item Bar functionality enabled | |
+| `auxiliaryItemBar.enabled` | Bool | `8.0.0-448` | Item Bar functionality **and** Auxiliary Bar enabled | |
+| `ammoIndicator.enabled` | Bool | `8.0.0-448` | Ammo Indicator functionality enabled | |
+| `npcSearch.enabled` | Bool | `8.0.0-448` | NPC Search functionality enabled | |
+| `conversationChoices.enabled` | Bool | `8.0.0-448` | Conversation Choices customization enabled | |
+| `conversationSubtitles.enabled` | Bool | `8.0.0-448` | Conversation Subtitles customization enabled and Gothic subtitles enabled | |
+| `npcSpeech.enabled` | Bool | `8.0.0-508` | NPC Speech customization enabled and Gothic speech balloons enabled | |
+| `playerSpeech.enabled` | Bool | `8.0.0-508` | Player Speech customization enabled and Gothic player speech bubbles enabled | |
+| `notifications.enabled` | Bool | `8.0.0-448` | Mod notifications enabled | |
+| `playerHealthBar.x` | Float | `8.3.0-1030` | X coordinate of the bar’s top-left corner | |
+| `playerHealthBar.y` | Float | `8.3.0-1030` | Y coordinate of the bar’s top-left corner | |
+| `playerHealthBar.width` | Float | `8.3.0-1030` | Width along the viewport X axis after rotation | |
+| `playerHealthBar.height` | Float | `8.3.0-1030` | Height along the viewport Y axis after rotation | |
+| `playerHealthBar.orientation` | Int | `8.3.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | |
+| `playerManaBar.x` | Float | `8.3.0-1030` | X coordinate of the bar’s top-left corner | |
+| `playerManaBar.y` | Float | `8.3.0-1030` | Y coordinate of the bar’s top-left corner | |
+| `playerManaBar.width` | Float | `8.3.0-1030` | Width along the viewport X axis after rotation | |
+| `playerManaBar.height` | Float | `8.3.0-1030` | Height along the viewport Y axis after rotation | |
+| `playerManaBar.orientation` | Int | `8.3.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | |
 
 ## Moddataversion 2 [HMI Version 8.0.0-448 - 8.3.0-1026]
 
