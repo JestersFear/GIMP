@@ -16,17 +16,7 @@ hardcoding other mods' script classes or requiring every provider to be installe
 The [mod data repository](mod-data/) records each provider's full data
 structure, the versions and builds that expose it, and its GIMP changelog.
 
-### Contribute a mod-data entry
-
-1. [Fork GIMP](https://github.com/gcatellani/GIMP/fork).
-2. Copy the [mod page template](docs/mod-data-template.md) to
-   `mod-data/my-mod.md`, or edit the existing page for your mod.
-3. Fill in the published provider ID, source links, version coverage and
-   offered values. Add a changelog line for updates.
-4. Open a pull request against GIMP's `main` branch.
-
-See the [submission guide](mod-data/#submit-or-update-a-mod) for formatting and
-validation details.
+See [submission guide](mod-data/#submit-or-update-a-mod) to contribute your own mod-data entry.
 
 ## How it works
 
