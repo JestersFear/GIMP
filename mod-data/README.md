@@ -16,8 +16,8 @@ Check the provider's page before subscribing to a field.
    request check validates the entries and previews the generated index. Leave
    the table below to the index generator.
 
-Maintainers can apply the preview by running
-`python tools/update_mod_data_index.py` from the repository root.
+After a pull request is merged, GitHub Actions regenerates the index below.
+To regenerate it locally, run `python tools/update_mod_data_index.py`.
 
 <!-- BEGIN GENERATED INDEX -->
 | Mod | Provider ID |

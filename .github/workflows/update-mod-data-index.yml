@@ -1,0 +1,45 @@
+name: Update mod data index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mod-data/**'
+      - 'tools/update_mod_data_index.py'
+      - '.github/workflows/update-mod-data-index.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: mod-data-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - name: Regenerate and publish the index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin main
+            git switch --detach FETCH_HEAD
+            python3 tools/update_mod_data_index.py
+            git add -- mod-data/README.md
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m "Update mod data index"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          exit 1
