@@ -16,7 +16,7 @@ hardcoding other mods' script classes or requiring every provider to be installe
 The [mod data repository](mod-data-repository/) records each provider's full data
 structure, the versions and builds that expose it, and its GIMP changelog.
 
-See [submission guide](mod-data-repository/#submit-or-update-a-mod) to contribute your own mod-data entry.
+See [submission guide](mod-data-repository/#how-to-submit--update--remove-a-mod) to contribute your own mod-data entry.
 
 ## How it works
 

@@ -3,12 +3,13 @@
 Each provider has a page with its GIMP contract, build coverage, and changelog.
 Check the provider's page before subscribing to a field.
 
-## Submit or update a mod
+## How to submit / update / remove a mod
 
-1. [Fork GIMP](https://github.com/gcatellani/GIMP/fork).
+1. [Fork GIMP](https://github.com/g1r-modcommunity/GIMP/fork).
 2. For a new mod, copy the [mod page template](../docs/mod-data-template.md)
    to `mod-data-repository/my-mod.md`. Use a lowercase, hyphenated filename. For an
-   update, edit your existing page and add a changelog line.
+   update, edit your existing page and add a changelog line. To remove an
+   entry, delete its page from your fork.
 3. Use your mod name as the first heading and its published `modid` in each
    Provider identification table. Document the covered builds and each exposed
    field's path, type and meaning. Mark any breaking changes.
@@ -17,6 +18,8 @@ Check the provider's page before subscribing to a field.
    the table below to the index generator.
 
 After a pull request is merged, GitHub Actions regenerates the index below.
+
+## Mod Data Repository Overview
 
 <!-- BEGIN GENERATED INDEX -->
 | Mod | Provider ID |
