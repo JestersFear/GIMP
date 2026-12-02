@@ -13,6 +13,7 @@ Data is held in native Unreal objects in memory. No companion mod or data files 
 
 ### Changelog
 
+- [`9.0.1-1070`](#hmi-9-0-1-1070) · Data version `3.0.1` adds `experienceBar.orientation` using the same integer values as Health and Mana.
 - [`9.0.0-1069`](#hmi-9-0-0-1069) · Data version `3.0.0` separates Health and Mana functionality states and adds Experience Bar enablement and geometry.
 - [`8.4.0-1030`](#hmi-8-4-0-1030) · Data version `2.1.0` adds health and mana bar geometry and publishes the minor and patch version fields.
 - [`8.0.0-508`](#hmi-8-0-0-508) · Added `npcSpeech.enabled` and `playerSpeech.enabled`.
@@ -20,9 +21,76 @@ Data is held in native Unreal objects in memory. No companion mod or data files 
   `conversationChoices.enabled` and added `conversationSubtitles.enabled`.
 - [`7.3.0-373`](#hmi-7-3-0-373) · Initial GIMP implementation / data version.
 
+<a name="hmi-9-0-1-1070"></a>
+
+## Moddataversion 3.0.1 [HMI Version 9.0.1-1070 to LATEST]
+
+### Provider identification
+
+| Field | Native type | Value |
+|---|---|---|
+| Discovery actor tag | Name | `GIMP` |
+| `protocol` | String | `GIMP` |
+| `protocolversion` | Int | `2` |
+| `modid` | String | `gregory1985.hudandmapimprovements` |
+| `moddataversion` | Int | `3` |
+| `moddataversionminor` | Int | `0` |
+| `moddataversionpatch` | Int | `1` |
+| `generation` | String | GUID identifying the current endpoint instance |
+| `values` | Object | Reference to the data Blackboard |
+
+
+
+### Offered values
+
+Each root key is an Object referencing a widget Blackboard. The `enabled`
+fields describe configured functionality. Health, mana, and experience each
+have an independent functionality toggle. These values do not describe current
+on-screen visibility.
+
+The geometry fields use DPI-adjusted viewport UI units with the origin at the
+viewport’s top-left. They describe the HMI bar layout even when a bar is hidden
+and exclude labels, regeneration icons, and other decorations outside the bar.
+
+| Path under `values` | Native type | Since build | Meaning | Changelog |
+|---|---|---|---|---|
+| `minimap.enabled` | Bool | `8.0.0-448` | Minimap functionality enabled | - |
+| `compass.enabled` | Bool | `8.0.0-448` | Compass functionality enabled | - |
+| `clock.enabled` | Bool | `8.0.0-448` | Clock functionality enabled | - |
+| `markers.enabled` | Bool | `8.0.0-448` | Custom markers enabled | - |
+| `playerHealthBar.enabled` | Bool | `8.0.0-448` | Player Health Bar functionality enabled independently of Mana | - |
+| `playerManaBar.enabled` | Bool | `8.0.0-448` | Player Mana Bar functionality enabled independently of Health | - |
+| `oxygenBar.enabled` | Bool | `8.0.0-448` | Oxygen Bar functionality enabled | - |
+| `enemyHealthBar.enabled` | Bool | `8.0.0-448` | Enemy Health Bar functionality enabled | - |
+| `itemBar.enabled` | Bool | `8.0.0-448` | Item Bar functionality enabled | - |
+| `auxiliaryItemBar.enabled` | Bool | `8.0.0-448` | Item Bar functionality **and** Auxiliary Bar enabled | - |
+| `ammoIndicator.enabled` | Bool | `8.0.0-448` | Ammo Indicator functionality enabled | - |
+| `npcSearch.enabled` | Bool | `8.0.0-448` | NPC Search functionality enabled | - |
+| `conversationChoices.enabled` | Bool | `8.0.0-448` | Conversation Choices customization enabled | - |
+| `conversationSubtitles.enabled` | Bool | `8.0.0-448` | Conversation Subtitles customization enabled and Gothic subtitles enabled | - |
+| `npcSpeech.enabled` | Bool | `8.0.0-508` | NPC Speech customization enabled and Gothic speech balloons enabled | - |
+| `playerSpeech.enabled` | Bool | `8.0.0-508` | Player Speech customization enabled and Gothic player speech bubbles enabled | - |
+| `notifications.enabled` | Bool | `8.0.0-448` | Mod notifications enabled | - |
+| `playerHealthBar.x` | Float | `8.4.0-1030` | X coordinate of the bar’s top-left corner | - |
+| `playerHealthBar.y` | Float | `8.4.0-1030` | Y coordinate of the bar’s top-left corner | - |
+| `playerHealthBar.width` | Float | `8.4.0-1030` | Width along the viewport X axis after rotation | - |
+| `playerHealthBar.height` | Float | `8.4.0-1030` | Height along the viewport Y axis after rotation | - |
+| `playerHealthBar.orientation` | Int | `8.4.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | - |
+| `playerManaBar.x` | Float | `8.4.0-1030` | X coordinate of the bar’s top-left corner | - |
+| `playerManaBar.y` | Float | `8.4.0-1030` | Y coordinate of the bar’s top-left corner | - |
+| `playerManaBar.width` | Float | `8.4.0-1030` | Width along the viewport X axis after rotation | - |
+| `playerManaBar.height` | Float | `8.4.0-1030` | Height along the viewport Y axis after rotation | - |
+| `playerManaBar.orientation` | Int | `8.4.0-1030` | `0` horizontal, `1` vertical, `2` vertical inverted | - |
+| `experienceBar.enabled` | Bool | `9.0.0-1069` | Experience Bar functionality enabled | - |
+| `experienceBar.x` | Float | `9.0.0-1069` | X coordinate of the bar’s top-left corner | - |
+| `experienceBar.y` | Float | `9.0.0-1069` | Y coordinate of the bar’s top-left corner | - |
+| `experienceBar.width` | Float | `9.0.0-1069` | Width along the viewport X axis after rotation | - |
+| `experienceBar.height` | Float | `9.0.0-1069` | Height along the viewport Y axis after rotation | - |
+| `experienceBar.orientation` | Int | `9.0.1-1070` | `0` horizontal, `1` vertical, `2` vertical inverted | NEW |
+
 <a name="hmi-9-0-0-1069"></a>
 
-## Moddataversion 3.0.0 [HMI Version 9.0.0-1069 to LATEST]
+## Moddataversion 3.0.0 [HMI Version 9.0.0-1069 - 9.0.0-1069]
 
 ### Provider identification
 
